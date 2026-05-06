@@ -1,0 +1,94 @@
+<mvc:View controllerName="Z525.Z525_PM_SPUR.controller.ObjPage" height="100%" xmlns="sap.uxap" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m"
+	xmlns:f="sap.f" xmlns:form="sap.ui.layout.form" xmlns:smartTable="sap.ui.comp.smarttable">
+	<m:Page showNavButton="true" navButtonPress="onNavBack">
+		<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="true" preserveHeaderStateOnScroll="true"
+			headerContentPinnable="true" isChildPage="true" upperCaseAnchorBar="false" showFooter="true">
+			<headerTitle>
+				<ObjectPageDynamicHeaderTitle>
+					<expandedHeading>
+						<m:Title text="Spare Parts Details" wrapping="true" class="sapUiSmallMarginEnd"/>
+					</expandedHeading>
+					<!--	<navigationActions>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn"
+						tooltip="Enter Full Screen Mode"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn"
+						tooltip="Exit Full Screen Mode"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column"
+						visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"/>
+				</navigationActions> -->
+				</ObjectPageDynamicHeaderTitle>
+			</headerTitle>
+			<headerContent>
+				<m:FlexBox wrap="Wrap" fitContainer="true" alignItems="Stretch" id="flxbox1">
+					<m:VBox justifyContent="Center" class="sapUiSmallMarginEnd">
+						<m:Label text="Plant" design="Bold"/>
+						<m:Text  id="plant"/>
+					</m:VBox>
+					<m:VBox justifyContent="Center" class="sapUiSmallMarginEnd">
+						<m:Label text="Material" design="Bold"/>
+						<m:Text  id="mat"/>
+					</m:VBox>
+				</m:FlexBox>
+			</headerContent>
+			<sections>
+				<ObjectPageSection title="Equipment">
+					<subSections>
+						<ObjectPageSubSection>
+							<blocks>
+								<m:Table id="equiptable" items="{detpage>/ObjPage}" mode="None" updateFinished="onUpdateFinishedEquip">
+									<m:columns>
+										<m:Column>
+											<m:Label text="Material"/>
+										</m:Column>
+										<m:Column>
+											<m:Label text="Description"/>
+										</m:Column>
+									</m:columns>
+									<m:items>
+										<m:ColumnListItem>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>Material}"/>
+											</m:cells>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>Description}"/>
+											</m:cells>
+										</m:ColumnListItem>
+									</m:items>
+								</m:Table>
+							</blocks>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<!-- Section 2 -->
+				<ObjectPageSection title="Functional Location">
+					<subSections>
+						<ObjectPageSubSection>
+							<blocks>
+								<m:Table id="funloctable" items="{detpage>/ObjPage}" mode="None" updateFinished="onUpdateFinishedFL">
+									<m:columns>
+										<m:Column>
+											<m:Label text="Material"/>
+										</m:Column>
+										<m:Column>
+											<m:Label text="Description"/>
+										</m:Column>
+									</m:columns>
+									<m:items>
+										<m:ColumnListItem>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>Material}"/>
+											</m:cells>
+											<m:cells>
+												<m:Text visible="true" text="{detpage>Description}"/>
+											</m:cells>
+										</m:ColumnListItem>
+									</m:items>
+								</m:Table>
+							</blocks>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+			</sections>
+		</ObjectPageLayout>
+	</m:Page>
+</mvc:View>

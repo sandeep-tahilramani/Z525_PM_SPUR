@@ -1,0 +1,83 @@
+{
+    "resources": [
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "model/models.js"
+        },
+        {
+            "name": "controller/RootView.controller.js"
+        },
+        {
+            "name": "controller/ObjPage.controller.js"
+        },
+        {
+            "name": "controller/MainPage.controller.js"
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "manifest-bundle.zip"
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "controller/RootView-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/models-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/ObjPage-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/MainPage-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "Component-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "../../sap-ui-version.json"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "di.code-validation.core_issues.json"
+        },
+        {
+            "name": "view/RootView.view.xml"
+        },
+        {
+            "name": "view/ObjPage.view.xml"
+        },
+        {
+            "name": "view/MainPage.view.xml"
+        },
+        {
+            "name": "localService/metadata.xml"
+        },
+        {
+            "name": "css/style.css"
+        },
+        {
+            "name": "annotations/annotations.xml"
+        },
+        {
+            "name": "index.html"
+        }
+    ]
+}

@@ -1,0 +1,168 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "id": "Z525.Z525_PM_SPUR",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "servicecatalog.connectivityComponentForManifest",
+            "version": "0.0.0",
+            "toolsId": "5439f653-d905-4df4-83dd-f7047be22d73"
+        },
+        "dataSources": {
+            "ZPM_OD525_SPARE_PART_USAGE_SRV": {
+                "uri": "/sap/opu/odata/sap/ZPM_OD525_SPARE_PART_USAGE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/metadata.xml",
+                    "annotations": [
+                        "ODataaAnnotation1"
+                    ]
+                }
+            },
+            "ODataaAnnotation1": {
+                "uri": "annotations/annotations.xml",
+                "type": "ODataAnnotation",
+                "settings": {
+                    "localUri": "annotations/annotations.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "rootView": {
+            "viewName": "Z525.Z525_PM_SPUR.view.RootView",
+            "type": "XML",
+            "id": ""
+        },
+        "dependencies": {
+            "minUI5Version": "1.52.4",
+            "libs": {
+                "sap.ui.layout": {},
+                "sap.ui.core": {},
+                "sap.m": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "Z525.Z525_PM_SPUR.i18n.i18n"
+                }
+            },
+            "": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "OneWay",
+                    "defaultCountMode": "Request"
+                },
+                "dataSource": "ZPM_OD525_SPARE_PART_USAGE_SRV",
+                "preload": true
+            },
+            "@i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "uri": "i18n/i18n.properties"
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "Z525.Z525_PM_SPUR.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "FirstView",
+                    "pattern": "FirstView",
+                    "greedy": false,
+                    "target": [
+                        "FirstView"
+                    ]
+                },
+                {
+                    "name": "TargetMainPage",
+                    "pattern": "TargetMainPage",
+                    "target": [
+                        "TargetMainPage"
+                    ]
+                },
+                {
+                    "name": "TargetObjPg",
+                    "pattern": "ObjPg/{selitem}",
+                    "greedy": false,
+                    "target": [
+                        "TargetObjPg"
+                    ]
+                }
+            ],
+            "targets": {
+                "FirstView": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "RootView",
+                    "viewName": "RootView",
+                    "viewLevel": 1
+                },
+                "TargetMainPage": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MainPage",
+                    "viewName": "MainPage",
+                    "viewLevel": 1
+                },
+                "TargetObjPg": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "ObjPage",
+                    "viewName": "ObjPage",
+                    "viewLevel": 2
+                }
+            }
+        }
+    },
+    "sap.platform.abap": {
+        "uri": "/sap/bc/ui5_ui5/sap/z525_pm_spur/webapp",
+        "_version": "1.1.0"
+    }
+}

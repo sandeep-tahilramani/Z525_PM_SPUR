@@ -1,0 +1,114 @@
+<mvc:View controllerName="Z525.Z525_PM_SPUR.controller.MainPage" xmlns="sap.m" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc" height="100%"
+	xmlns:smartTable="sap.ui.comp.smarttable" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar" xmlns:sv="sap.ui.comp.smartvariants">
+	<f:DynamicPage id="dynamicPageId" toggleHeaderOnTitleClick="false">
+		<!-- DynamicPage Title -->
+		
+				<f:title>
+					<f:DynamicPageTitle>
+						<f:heading>
+							<sv:SmartVariantManagement id="SVM01" persistencyKey="ZKey" showShare="true" showExecuteOnSelection="true" entitySet="INSPECTION_RESULTSet"/>
+						</f:heading>
+					</f:DynamicPageTitle>
+				</f:title>
+				<!-- DynamicPage Content -->
+				<f:header>
+					<f:DynamicPageHeader>
+						<f:content>
+							<smartFilterBar:SmartFilterBar id="smartFilterBar" useToolbar="false" entitySet="Main_PageSet" persistencyKey="ZFilterBar"
+								smartVariant="SVM01" enableBasicSearch="false" search="onFilter" filterChange="onFilterChange">
+								<smartFilterBar:controlConfiguration>
+									<smartFilterBar:ControlConfiguration key="Material" index="1" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+									<smartFilterBar:ControlConfiguration key="MatGroup" index="2" mandatory="notMandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+									<smartFilterBar:ControlConfiguration key="Plant" index="0" mandatory="mandatory" visibleInAdvancedArea="true"></smartFilterBar:ControlConfiguration>
+								</smartFilterBar:controlConfiguration>
+								<smartFilterBar:layoutData>
+									<FlexItemData shrinkFactor="0"/>
+								</smartFilterBar:layoutData>
+							</smartFilterBar:SmartFilterBar>
+						</f:content>
+					</f:DynamicPageHeader>
+				</f:header>
+				<f:content>
+					<Table id="mainTable" inset="false" items="{/}" alternateRowColors="false" growing="true" growingThreshold="30" growingScrollToLoad="true"  updateFinished="onUpdateFinishedEquip">
+						<headerToolbar>
+							<OverflowToolbar design="Transparent">
+								<Title id="tabtitle"/>
+								<ToolbarSpacer/>
+								<OverflowToolbarButton icon="sap-icon://excel-attachment" type="Transparent" press="getExcelData"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<columns>
+							<Column>
+								<Text text="Material"/>
+							</Column>
+							<Column>
+								<Text text="Description"/>
+							</Column>
+							<Column>
+								<Text text="Old Material No"/>
+							</Column>
+							<Column>
+								<Text text="Material Group"/>
+							</Column>
+							<Column>
+								<Text text="MFR Part No"/>
+							</Column>
+							<Column>
+								<Text text="Plant"/>
+							</Column>
+							<Column hAlign="End">
+								<Text text="Total Stock"/>
+							</Column>
+							<Column hAlign="End">
+								<Text text="Total Value"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text="Equipment"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text="Fun Loc"/>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation" press="onListItemPress" id="colsList">
+								<cells>
+									<Text text="{Material}"/>
+								</cells>
+								<cells>
+									<Text text="{MatDesc}"/>
+								</cells>
+								<cells>
+									<Text text="{OldMaterial}"/>
+								</cells>
+								<cells>
+									<Text text="{MatGroup}"/>
+								</cells>
+								<cells>
+									<Text text="{Mpn}"/>
+								</cells>
+								<cells>
+									<Text text="{Plant}"/>
+								</cells>
+								<cells>
+									<Text text="{path: 'Stock', type: 'sap.ui.model.type.Integer'}"/>
+								</cells>
+								<cells>
+									<Text text="{path: 'StockValue', type: 'sap.ui.model.type.Float', formatOptions: { maxFractionDigits: 2, roundingMode: 'away_from_zero' } }"/>
+								</cells>
+								<cells>
+									<Text text="{Equip_YES_NO}"/>
+								</cells>
+								<cells>
+									<Text text="{Functional_YES_NO}"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</f:content>
+				<f:footer>
+					<OverflowToolbar>
+						<ToolbarSpacer/>
+					</OverflowToolbar>
+				</f:footer>
+			</f:DynamicPage>
+		</mvc:View>
